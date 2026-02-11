@@ -151,7 +151,20 @@ Retorna um lead específico por ID.
 
 O projeto inclui testes unitários e de integração com cobertura mínima de 80%.
 
-### Executar Testes
+### Opção 1: Script Automático (Recomendado) 🧪
+
+**Windows:**
+Clique duas vezes em `run_tests.bat` ou rode no terminal:
+```bash
+.\run_tests.bat
+```
+
+**Linux / Mac:**
+```bash
+./run_tests.sh
+```
+
+### Opção 2: Manualmente via Pytest
 
 **Instalar dependências de desenvolvimento:**
 ```bash
