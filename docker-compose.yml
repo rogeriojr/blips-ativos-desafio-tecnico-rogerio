@@ -1,0 +1,34 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: leads_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - leads_network
+
+  api:
+    build: .
+    container_name: leads_api
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGODB_URL=mongodb://mongodb:27017
+      - MONGODB_DB_NAME=leads_db
+      - DUMMYJSON_API_URL=https://dummyjson.com
+      - API_TIMEOUT=10
+    depends_on:
+      - mongodb
+    networks:
+      - leads_network
+    volumes:
+      - ./app:/app/app
+
+volumes:
+  mongodb_data:
+
+networks:
+  leads_network:
+    driver: bridge
